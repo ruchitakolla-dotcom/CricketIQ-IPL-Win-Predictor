@@ -179,3 +179,9 @@ print(result)
 3. **2024–2025 concept drift**: Higher scoring rates in recent IPL seasons reduce linear model calibration (`ECE = 0.0924` on `2024–2025` holdout vs `0.0352` overall OOF).
 4. **Multicollinearity**: `current_score + runs_left == target` is linearly dependent (handled safely via L2 regularization in `LogisticRegression`).
 5. **Pickle version coupling**: `models/pipe.pkl` was serialized with `scikit-learn==1.10.0`; install pinned versions from `requirements.txt` when loading it.
+
+### Evaluation limitations
+
+- Random Forest hyperparameters were selected using grouped training data that may include recent seasons.
+- The 2024–2025 chronological evaluation is used for temporal validation and model selection, rather than as a fully independent final test.
+- Nested cross-validation and independent temporal tuning are potential future improvements.
